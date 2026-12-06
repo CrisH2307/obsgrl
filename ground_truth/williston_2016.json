@@ -1,0 +1,37 @@
+[
+  {
+    "id": "G-W1",
+    "premise": "A vehicle can cross in front of the car, like a truck turning left across the highway",
+    "goal_it_breaks": "Don't hit vehicles in the path",
+    "ntsb_source": "Finding 3; p. 41",
+    "found_by": "A (W1), B (W-01)"
+  },
+  {
+    "id": "G-W2",
+    "premise": "Other drivers don't always yield when they should",
+    "goal_it_breaks": "Don't hit vehicles in the path",
+    "ntsb_source": "Probable cause; p. 42",
+    "found_by": "A (W2)"
+  },
+  {
+    "id": "G-W3",
+    "premise": "Drivers will use Autopilot where it wasn't designed to work, so the system must restrict itself",
+    "goal_it_breaks": "Only run where it's designed to",
+    "ntsb_source": "Finding 5; probable cause; pp. 41-42",
+    "found_by": "A (W3), B (W-02)"
+  },
+  {
+    "id": "G-W4",
+    "premise": "Hands on the wheel doesn't mean eyes on the road",
+    "goal_it_breaks": "Make sure the driver is paying attention",
+    "ntsb_source": "Findings 6, 9; p. 41",
+    "found_by": "A (W4), B (W-03)"
+  },
+  {
+    "id": "G-W5",
+    "premise": "Drivers trust the automation too much and don't know its limits",
+    "goal_it_breaks": "Driver keeps supervising",
+    "ntsb_source": "Findings 7, 8; probable cause; pp. 41-42",
+    "found_by": "A (W5)"
+  }
+]

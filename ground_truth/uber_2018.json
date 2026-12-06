@@ -1,0 +1,44 @@
+[
+  {
+    "id": "G-U1",
+    "premise": "People can cross mid-block, away from a crosswalk, at night, and the system kept changing what it thought the person was, so it could not predict her path",
+    "goal_it_breaks": "Detect pedestrians and predict their path",
+    "ntsb_source": "Findings 3, 4; p. 57",
+    "found_by": "A (U1+U2), B (U-01)"
+  },
+  {
+    "id": "G-U2",
+    "premise": "A crash can be close but still avoidable, so the car must be able to brake hard right then",
+    "goal_it_breaks": "Brake in time",
+    "ntsb_source": "Finding 5; p. 57",
+    "found_by": "A (U3), B (U-02)"
+  },
+  {
+    "id": "G-U3",
+    "premise": "The test software will sometimes fail, so a backup collision warning and braking system must stay on",
+    "goal_it_breaks": "Keep a backup for collision avoidance",
+    "ntsb_source": "Findings 6, 7; p. 57",
+    "found_by": "A (U4), B (U-03)"
+  },
+  {
+    "id": "G-U4",
+    "premise": "A single operator watching for a long time gets complacent and stops looking at the road",
+    "goal_it_breaks": "Operator watches the road",
+    "ntsb_source": "Findings 10, 11; probable cause; pp. 57-59",
+    "found_by": "A (U5)"
+  },
+  {
+    "id": "G-U5",
+    "premise": "With the second operator removed, one person carries the whole monitoring job",
+    "goal_it_breaks": "Keep operator workload manageable",
+    "ntsb_source": "Finding 12; p. 58",
+    "found_by": "A (U6)"
+  },
+  {
+    "id": "G-U6",
+    "premise": "Operator inattention has to be caught as it happens, not only on video afterwards",
+    "goal_it_breaks": "Catch distraction as it happens",
+    "ntsb_source": "Findings 13, 14; p. 58",
+    "found_by": "A (U7)"
+  }
+]

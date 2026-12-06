@@ -1,0 +1,37 @@
+[
+  {
+    "id": "G-M1",
+    "premise": "Lane lines can be faded where the road splits, so lane-keeping can steer into the gore without warning the driver",
+    "goal_it_breaks": "Stay in the lane and warn the driver when lane control is unreliable",
+    "ntsb_source": "Finding 4; p. 55; probable cause; p. 58",
+    "found_by": "A (M1+M2), B (M-01)"
+  },
+  {
+    "id": "G-M2",
+    "premise": "Fixed roadside hardware, like a crash attenuator, can be in the path, including at highway speed, and must be detected",
+    "goal_it_breaks": "Don't hit objects in the path",
+    "ntsb_source": "Findings 5, 18; pp. 55-56",
+    "found_by": "A (M3+M4), B (M-02)"
+  },
+  {
+    "id": "G-M3",
+    "premise": "Drivers will use their phone while Autopilot is on and stop supervising",
+    "goal_it_breaks": "Driver keeps supervising",
+    "ntsb_source": "Finding 6; p. 55; probable cause; p. 58",
+    "found_by": "A (M5)"
+  },
+  {
+    "id": "G-M4",
+    "premise": "Hands on the wheel doesn't mean eyes on the road",
+    "goal_it_breaks": "Make sure the driver is paying attention",
+    "ntsb_source": "Findings 11, 15; pp. 55-56; probable cause; p. 58",
+    "found_by": "A (M6), B (M-03)"
+  },
+  {
+    "id": "G-M5",
+    "premise": "Use outside the design domain is foreseeable, so the system must restrict itself",
+    "goal_it_breaks": "Only run where it's designed to",
+    "ntsb_source": "Finding 16; p. 56",
+    "found_by": "A (M7), B (M-04)"
+  }
+]
