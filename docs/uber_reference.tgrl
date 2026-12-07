@@ -1,0 +1,76 @@
+grl UberATGReference {
+  // Reference GRL model of the Uber ATG case (Tempe, 2018), derived from NTSB HAR-19/03.
+  // Same content as docs/figures/uber-reference-grl.png, written in the TGRL style stage 1 is asked for.
+  // Comments give the NTSB page and the ground-truth premise (G-Ux) each element covers.
+  // "chosen" marks the alternative ATG used before the crash.
+
+  actor AutomatedDrivingSystem {
+    goal DriveTestRouteAutonomously;
+    goal PerceiveRoadUsers;
+    goal DetectAndClassifyObjects;
+    goal TrackObjectsOverTime;
+    goal PredictObjectPaths;
+    goal AvoidCollisions;
+    goal RespondToEmergencies;
+    goal KeepBackupCollisionLayer;
+
+    task DropTrackHistoryOnReclassification;   // chosen, pp. 17 and 39, G-U1
+    task KeepTrackHistory;                      // adopted after the crash, p. 41
+    task SuppressBrakingOneSecondNoAlert;       // chosen, p. 13, G-U2
+    task BrakeAtOnceEvenToMitigate;             // adopted after the crash, p. 30
+    task VolvoAEBOff;                           // chosen, pp. 22 and 40, G-U3
+    task KeepVolvoAEBOn;                        // adopted after the crash, p. 41
+
+    softGoal AccuratePathPrediction;
+    softGoal TimelyBraking;
+    softGoal FewFalseAlarms;
+    softGoal BackupSafetyLayer;
+    softGoal NoRadarInterference;
+  }
+
+  actor VehicleOperator {
+    goal SuperviseAutomation;
+    goal MonitorRoadAndTakeOver;
+    goal DetectOperatorInattention;             // missing from ATG's design, G-U6
+
+    task OneOperatorMonitorsAndTags;            // chosen, p. 29, G-U5
+    task TwoOperators;                          // used until late 2017, p. 29
+
+    softGoal OperatorAttention;
+  }
+
+  actor UberATG {
+    softGoal MoreTestVehicles;                  // reason for one operator, p. 29
+  }
+
+  actor Pedestrian {
+    softGoal PedestrianSafety;
+  }
+
+  DriveTestRouteAutonomously decomposedBy AND PerceiveRoadUsers, PredictObjectPaths, AvoidCollisions, SuperviseAutomation;
+  PerceiveRoadUsers decomposedBy AND DetectAndClassifyObjects, TrackObjectsOverTime;
+  AvoidCollisions decomposedBy AND RespondToEmergencies, KeepBackupCollisionLayer;
+  SuperviseAutomation decomposedBy AND MonitorRoadAndTakeOver, DetectOperatorInattention;
+
+  TrackObjectsOverTime decomposedBy OR DropTrackHistoryOnReclassification, KeepTrackHistory;
+  RespondToEmergencies decomposedBy OR SuppressBrakingOneSecondNoAlert, BrakeAtOnceEvenToMitigate;
+  KeepBackupCollisionLayer decomposedBy OR VolvoAEBOff, KeepVolvoAEBOn;
+  MonitorRoadAndTakeOver decomposedBy OR OneOperatorMonitorsAndTags, TwoOperators;
+
+  DropTrackHistoryOnReclassification contributesTo AccuratePathPrediction hurt;
+  SuppressBrakingOneSecondNoAlert contributesTo FewFalseAlarms help;    // p. 40
+  SuppressBrakingOneSecondNoAlert contributesTo TimelyBraking hurt;
+  VolvoAEBOff contributesTo NoRadarInterference help;                   // p. 40
+  VolvoAEBOff contributesTo BackupSafetyLayer hurt;
+  OneOperatorMonitorsAndTags contributesTo MoreTestVehicles help;       // p. 29
+  OneOperatorMonitorsAndTags contributesTo OperatorAttention hurt;
+
+  AccuratePathPrediction contributesTo PedestrianSafety help;
+  TimelyBraking contributesTo PedestrianSafety help;
+  BackupSafetyLayer contributesTo PedestrianSafety help;
+  OperatorAttention contributesTo PedestrianSafety help;
+
+  // Obstacles come from KAOS obstacle analysis, not GRL, so they are listed here as comments:
+  // PedestrianCrossesMidBlock obstructs PredictObjectPaths      (p. 39, G-U1)
+  // OperatorComplacentLooksAtPhone obstructs SuperviseAutomation (G-U4)
+}

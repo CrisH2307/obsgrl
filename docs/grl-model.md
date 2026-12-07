@@ -28,6 +28,8 @@ Derived from NTSB HAR-19/03 as a reference for what stage 1 should produce. It i
 | Missing goal | red dashed oval | a goal the system needed and did not have |
 | `[G-Ux]` | tag | the matching premise in `ground_truth/uber_2018.json` |
 
+The same model is in text form in [`uber_reference.tgrl`](uber_reference.tgrl), written in the TGRL style that stage 1 is asked to produce. It passes the same check as the run outputs (`src/tgrl.py`) and has 19 links, where 29 of the 30 ObsGRL runs have none. Contributions use `help` and `hurt`; obstacles are kept as comments because they are not GRL elements.
+
 ### The four design decisions
 
 | OR goal | ATG chose | Rejected | Helps | Hurts | NTSB | Premise |
