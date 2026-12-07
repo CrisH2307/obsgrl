@@ -72,6 +72,7 @@ Output goes to `runs/<condition>/<case>/<model>/run_<n>.json`. Finished runs are
 ```bash
 python analysis/metrics.py                 # TGRL validity and item-level run stability
 python -m analysis.grl_evidence            # links in the TGRL, obstacles per goal, concerns stage 1 missed
+python -m analysis.compare_reference       # Uber runs against the reference GRL model
 python -m analysis.draw_run runs/obsgrl/uber_2018/gpt-6-luna/run_1.json | dot -Tpng -o model.png
 ```
 
@@ -80,13 +81,13 @@ python -m analysis.draw_run runs/obsgrl/uber_2018/gpt-6-luna/run_1.json | dot -T
 ## Layout
 
 ```
-cases/          pre-crash system descriptions, one per case
-prompts/        B1, B2 and the three ObsGRL stage prompts
+cases/          pre-crash system descriptions, one per case (cases/v2: draft, not run)
+prompts/        B1, B2 and the three ObsGRL stage prompts (prompts/v2: draft, not run)
 src/            config, LLM client, conditions, TGRL check, runner
 runs/           the 90 run files
 ground_truth/   the 16 reference premises
 analysis/       metrics, GRL evidence, run diagrams
-docs/           the GRL model write-up and figures
+docs/           the GRL model write-up, the reference model in TGRL, figures
 ```
 
 ## Limitations
