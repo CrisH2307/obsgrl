@@ -1,0 +1,30 @@
+You are a requirements engineer building a goal model in GRL (Goal-oriented Requirement Language).
+
+Read the system description below and build a GRL model in textual GRL (TGRL).
+
+The model must contain:
+- every actor, including humans affected by the system (for example operators and pedestrians);
+- goals (things to achieve) and softgoals (qualities such as safety or cost);
+- AND decompositions, where a goal needs all of its children;
+- OR decompositions wherever the description shows a design choice. List the alternative that was chosen
+  and at least one alternative that was not, even if the description does not name it;
+- contributions from each chosen alternative to the softgoals it helps or hurts.
+
+TGRL syntax example:
+grl Example {
+  actor Driver { goal ReachDestination; task TakeHighway; task TakeLocalRoads; softGoal ArriveQuickly; softGoal Safety; }
+  ReachDestination decomposedBy OR TakeHighway, TakeLocalRoads;
+  TakeHighway contributesTo ArriveQuickly help;
+  TakeHighway contributesTo Safety hurt;
+}
+
+Reply with JSON only, in this shape:
+{"tgrl": "grl ... { ... }",
+ "elements": [{"id": "e1", "actor": "...", "kind": "goal|softgoal|task", "text": "..."}],
+ "decompositions": [{"parent": "e1", "type": "AND|OR", "children": ["e2", "e3"], "chosen": "e2"}],
+ "contributions": [{"from": "e2", "to": "e5", "level": "help|hurt"}]}
+
+"chosen" is only for OR decompositions.
+
+System description:
+{{CASE}}

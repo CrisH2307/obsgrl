@@ -96,4 +96,4 @@ It cannot add the missing goal itself. All 300 obstacles attach to a goal that a
 4. Case descriptions state design decisions as plain facts ("Volvo AEB is off in autonomous mode") without saying they failed.
 5. v2 is scored against the same ground truth, so v1 and v2 compare directly.
 
-v2 is not implemented yet. Nothing in `runs/` comes from it.
+A draft of the v2 stage 1 prompt and of the Uber case with its design choices stated is in `prompts/v2/` and `cases/v2/`. Neither has been run, and nothing in `runs/` comes from them.
