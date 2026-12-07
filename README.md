@@ -44,7 +44,7 @@ Recall matching and validity ratings were done outside this repository, and the 
 
 ## The GRL model
 
-The v1 pipeline asks for TGRL, but in 29 of 30 ObsGRL runs the model it returns has no links between goals: it is a list of goals grouped by actor, and stage 2 only reads that list. [`docs/grl-model.md`](docs/grl-model.md) shows this output next to a full GRL model of the Uber case built by hand from the NTSB report, with AND/OR refinements, the design decisions ATG made as OR alternatives, and their contributions to safety softgoals. Five of the six Uber premises sit on such a decision or on a missing goal, which a flat goal list cannot represent. The same page covers whether stage 2 can recover what stage 1 missed, and what v2 changes.
+The v1 pipeline asks for TGRL, but in 29 of 30 ObsGRL runs the model it returns has no links between goals: it is a list of goals grouped by actor, and stage 2 only reads that list. [`docs/grl-model.md`](docs/grl-model.md) shows this output next to a reference GRL model of the Uber case derived from the NTSB report, with AND/OR refinements, the design decisions ATG made as OR alternatives, and their contributions to safety softgoals. Five of the six Uber premises sit on such a decision or on a missing goal, which a flat goal list cannot represent. The same page covers whether stage 2 can recover what stage 1 missed, and what v2 changes.
 
 ## Setup
 

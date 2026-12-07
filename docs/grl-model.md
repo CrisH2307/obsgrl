@@ -1,6 +1,6 @@
 # The Uber case as a GRL model
 
-ObsGRL v1 asks the model for a goal model in TGRL, but what comes back is a list of goals grouped by actor. This page shows that output next to a full GRL model of the same case, built by hand from the NTSB report, and explains what the gap means for the method.
+ObsGRL v1 asks the model for a goal model in TGRL, but what comes back is a list of goals grouped by actor. This page shows that output next to a reference GRL model of the same case derived from the NTSB report, and explains what the gap means for the method.
 
 ## What v1 extracts
 
@@ -14,7 +14,7 @@ Redraw any run with `python -m analysis.draw_run <run file> | dot -Tpng -o model
 
 ![Reference GRL model of the Uber ATG case](figures/uber-reference-grl.png)
 
-Built by the team from NTSB HAR-19/03 as a reference for discussion. It is not LLM output. Editable version: [Lucidchart](https://lucid.app/lucidchart/ccc77e31-e4ae-45f4-9416-2a269d09f0db/view).
+Derived from NTSB HAR-19/03 as a reference for what stage 1 should produce. It is not the output of any run. Editable version: [Lucidchart](https://lucid.app/lucidchart/ccc77e31-e4ae-45f4-9416-2a269d09f0db/view).
 
 | Element | Drawn as | Meaning |
 | --- | --- | --- |
