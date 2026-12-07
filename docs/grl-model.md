@@ -52,6 +52,30 @@ Five of the six Uber premises sit on a decision or on a missing goal, not on a g
 
 A flat goal list has nowhere to put a decision or the trade-off behind it. That matches the B2 result: goal extraction alone recovered 7% of the premises.
 
+## How the runs compare with the reference
+
+`python -m analysis.compare_reference` checks each element of the reference model against the 30 Uber runs (10 per condition, both models). "Stage 1" means the goal list and TGRL; "later" means ObsGRL obstacles and requirements in runs whose stage 1 did not mention the element.
+
+| Reference element | Kind | Premise | B1 | B2 stage 1 | ObsGRL stage 1 | ObsGRL later |
+| --- | --- | --- | --- | --- | --- | --- |
+| Monitor road and take over | operator goal | | 10/10 | 10/10 | 10/10 | |
+| Avoid collisions | ADS goal | | 4/10 | 6/10 | 2/10 | 6/10 |
+| Detect operator inattention | missing goal | G-U6 | 0/10 | 0/10 | 0/10 | 2/10 |
+| Drop track history on reclassification | decision | G-U1 | 0/10 | 0/10 | 0/10 | 0/10 |
+| Suppress braking 1 s, no alert | decision | G-U2 | 0/10 | 0/10 | 0/10 | 0/10 |
+| Volvo AEB off | decision | G-U3 | 0/10 | 0/10 | 0/10 | 3/10 |
+| One operator | decision | G-U5 | 0/10 | 0/10 | 0/10 | 0/10 |
+| Pedestrian crosses mid-block | obstacle | G-U1 | 4/10 | 1/10 | 1/10 | 7/10 |
+| Operator complacent | obstacle | G-U4 | 1/10 | 0/10 | 0/10 | 8/10 |
+
+Three things stand out:
+
+- No run's stage 1 contains any of the four decisions. Stage 1 finds the goals the description states, such as monitoring the road, and stops there.
+- Stage 2 recovers the human-behaviour obstacles well (mid-block crossing 7/10, operator complacency 8/10), which is where ObsGRL gains over B2.
+- The decisions are rarely recovered at any stage. One reason is the input: `cases/uber_2018.md` describes the system's parts but not ATG's design choices. It says Volvo's driver-assistance features are part of the base vehicle, not that AEB was switched off, and it does not mention the one-second suppression or how track history was handled. A model cannot place a decision it was never told about. Leaving the choices out kept the answers out of the prompt, but it also means stage 1 could only reach those premises by guessing.
+
+Matching is by keyword and was checked by hand on sample hits, so treat the counts as a guide to where the gaps are, not as scores.
+
 ## Can stage 2 recover what stage 1 missed?
 
 Partly. Stage 2 sees the case text, so it raises concerns that stage 1 never turned into goals. From `analysis/grl_evidence.py`, over 10 ObsGRL runs per case:
